@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="uLIYECwnqxDO54NLlZkdbpY1CcuAcKRLgXmBakQAEK8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE2 Companion Suite — 5-in-1 Overlay &amp; Trade Toolkit v1.4</title>
+  <meta name="description" content="Path of Exile 2 All-in-One External Overlay — Instant Price Checker, Smart Loot Filter, Map Mod Scanner, Utility Macros & Live DPS HUD for Windows 10/11." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070605;
+      --surface: #0f0d0a;
+      --surface-2: #16130e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 158, 11, 0.34);
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --gold-dim: rgba(245, 158, 11, 0.12);
+      --green: #34d399;
+      --red: #f87171;
+      --text: #fafaf9;
+      --text-2: #a8a29e;
+      --text-3: #78716c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% -10%, rgba(245, 158, 11, 0.15), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 86% 24%, rgba(217, 119, 6, 0.07), transparent 70%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 6, 5, 0.8);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .ver {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--gold-light);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #070605;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nav-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 40px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-bottom: 24px;
+    }
+    .eyebrow b { color: var(--gold-light); font-weight: 600; }
+
+    h1 {
+      font-size: clamp(38px, 6.2vw, 66px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 630px;
+      margin: 0 auto 32px;
+      font-size: 16.5px;
+      color: var(--text-2);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 52%, #b45309 100%);
+      color: #070605;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 46px rgba(245, 158, 11, 0.48);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Password Pill */
+    .pass-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px 7px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-2);
+      margin-bottom: 44px;
+    }
+    .pass-bar code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+    .copy-btn {
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      font-family: "Inter", sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover { background: rgba(245, 158, 11, 0.25); }
+    .copy-btn.copied { background: rgba(52, 211, 153, 0.18); border-color: rgba(52, 211, 153, 0.45); color: var(--green); }
+
+    /* Interactive PoE2 Suite Window */
+    .app-shell {
+      max-width: 940px;
+      margin: 0 auto;
+      border-radius: 14px;
+      background: #0c0a08;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(245, 158, 11, 0.08);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .app-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 18px;
+      background: #120f0b;
+      border-bottom: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+    }
+
+    .app-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badge-ext {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: var(--gold-dim);
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .app-title-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-3);
+    }
+    .app-title-right b { color: var(--text-2); font-weight: 500; }
+    .app-title-right .live { color: var(--green); }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: 195px 1fr 290px;
+      min-height: 360px;
+    }
+
+    .app-sidebar {
+      background: #090806;
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .side-tabs { display: grid; gap: 4px; }
+
+    .side-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+    .side-tab:hover { background: rgba(255, 255, 255, 0.03); color: var(--text); }
+    .side-tab.active {
+      background: var(--gold-dim);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .side-tab small {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--text-3);
+    }
+
+    .side-foot {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-3);
+    }
+    .side-foot strong { display: block; color: var(--text-2); margin-bottom: 2px; }
+
+    /* Center Interactive Pane */
+    .app-controls {
+      padding: 20px 22px;
+      border-right: 1px solid var(--border);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: grid; gap: 14px; }
+
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ctrl-head h4 { font-size: 13.5px; font-weight: 700; }
+    .ctrl-head span { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text-3); }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-row input { display: none; }
+    .chk-box {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(168, 162, 158, 0.22);
+      position: relative;
+      transition: background 0.16s ease;
+    }
+    .chk-box::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #a8a29e;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .chk-row input:checked + .chk-box { background: var(--gold); }
+    .chk-row input:checked + .chk-box::after { transform: translateX(16px); background: #070605; }
+
+    .seg-control { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .seg-btn {
+      padding: 7px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .seg-btn.active {
+      background: var(--gold-dim);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: var(--gold-light);
+    }
+
+    .mod-tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .mod-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.1);
+      color: #fca5a5;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mod-tag.off {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-3);
+      text-decoration: line-through;
+    }
+
+    /* Right Live Price-Check Card */
+    .app-preview {
+      padding: 18px;
+      background: #0a0907;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .poe-card {
+      border-radius: 10px;
+      background: #13100c;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      overflow: hidden;
+    }
+
+    .poe-card-head {
+      padding: 10px 13px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(180, 83, 9, 0.06));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.22);
+    }
+    .poe-card-head strong { display: block; font-size: 13px; color: var(--gold-light); }
+    .poe-card-head small { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--text-2); }
+
+    .poe-card-body {
+      padding: 12px 13px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      display: grid;
+      gap: 8px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-row span { color: var(--text-3); }
+    .price-row b { color: var(--text); }
+    .price-row b.gold { color: var(--gold-light); font-size: 13px; }
+    .price-row b.ok { color: var(--green); }
+
+    .live-log {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--text-3);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+    }
+    .live-log .ok { color: var(--green); }
+    .live-log .g { color: var(--gold-light); }
+
+    /* Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 44px 0 84px;
+    }
+    .metric {
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .metric span { font-size: 12.5px; color: var(--text-3); }
+
+    /* Sections */
+    .section { padding: 12px 0 80px; }
+    .section-head { text-align: center; max-width: 600px; margin: 0 auto 40px; }
+    .section-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.8vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--text-2); font-size: 15px; }
+
+    /* Bento 5-in-1 */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .bento-card {
+      position: relative;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(245, 158, 11, 0.1), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .bento-card:hover { border-color: rgba(245, 158, 11, 0.3); }
+    .bento-card:hover::before { opacity: 1; }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+
+    .mod-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .bento-card h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .bento-card p { font-size: 14px; color: var(--text-2); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--gold-light);
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+    }
+
+    /* Setup */
+    .split-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; }
+    .panel-box {
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+    }
+    .panel-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 18px; }
+
+    .step-list { display: grid; gap: 14px; list-style: none; }
+    .step-item { display: flex; gap: 13px; align-items: flex-start; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--gold-light);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 14px; color: var(--text-2); }
+    .step-text strong { color: var(--text); font-weight: 600; }
+
+    kbd {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: #070605;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 2px 7px;
+    }
+
+    .key-table { display: grid; gap: 9px; }
+    .key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    /* CTA */
+    .cta-box {
+      border-radius: 16px;
+      padding: 44px 28px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 75% 70% at 50% 0%, rgba(245, 158, 11, 0.14), transparent 72%),
+        var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      margin-bottom: 56px;
+    }
+    .cta-box h2 { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .cta-box p { color: var(--text-2); max-width: 500px; margin: 0 auto 24px; font-size: 14.5px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+    footer a { color: var(--text-2); text-decoration: none; }
+    footer a:hover { color: var(--gold-light); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .app-layout { grid-template-columns: 1fr; }
+      .app-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .side-tabs { grid-template-columns: repeat(2, 1fr); }
+      .app-controls { border-right: none; border-bottom: 1px solid var(--border); }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .span-7, .span-5, .span-4 { grid-column: span 12; }
+      .split-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>PoE2 Companion Suite</span>
+        <span class="ver">v1.4</span>
+      </a>
+      <div class="nav-links">
+        <a href="#suite">Overlay Preview</a>
+        <a href="#modules">5-in-1 Modules</a>
+        <a href="#setup">Quick Start</a>
+        <a href="https://github.com/tukusiiix/poe2-companion-suite" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <a class="nav-btn dl-link" href="https://www.mediafire.com/folder/v0q1o1ub6e0d0" target="_blank" rel="noopener">Download v1.4</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="suite">
+      <div class="eyebrow">
+        <span>Path of Exile 2 · <b>Release 2026 Ready</b></span>
+        <span>·</span>
+        <span>Windows 10 / 11 x64</span>
+      </div>
+
+      <h1>PoE2 <span>Companion Suite</span></h1>
+
+      <p class="hero-sub">
+        All-in-one external desktop overlay for Path of Exile 2: instant market price checker,
+        auto-updating loot filter manager, map mod danger scanner, utility hotkeys, and live session HUD.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary dl-link" href="https://www.mediafire.com/folder/v0q1o1ub6e0d0" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download v1.4 (.zip)
+        </a>
+        <a class="btn-ghost" href="https://github.com/tukusiiix/poe2-companion-suite" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="pass-bar">
+        <span>Archive Password:</span>
+        <code id="archPass">8563049177</code>
+        <button class="copy-btn" type="button" onclick="copyPass(this)">Copy</button>
+      </div>
+
+      <!-- Native PoE2 Overlay Showcase -->
+      <div class="app-shell">
+        <div class="app-titlebar">
+          <div class="app-title-left">
+            <span>poe2_companion_x64.exe</span>
+            <span class="badge-ext">5-IN-1 EXTERNAL HUD</span>
+          </div>
+          <div class="app-title-right">
+            <span>League: <b>Standard / Launch</b></span>
+            <span>API: <b class="live">Synced</b></span>
+            <span>RAM: <b>38 MB</b></span>
+          </div>
+        </div>
+
+        <div class="app-layout">
+          <aside class="app-sidebar">
+            <div class="side-tabs">
+              <div class="side-tab active" data-tab="trade"><span>Price Check</span><small>Ctrl+D</small></div>
+              <div class="side-tab" data-tab="filter"><span>Loot Filter</span><small>Auto</small></div>
+              <div class="side-tab" data-tab="maps"><span>Map Scanner</span><small>OCR</small></div>
+              <div class="side-tab" data-tab="macros"><span>QoL Macros</span><small>F5</small></div>
+            </div>
+            <div class="side-foot">
+              <strong>poe2_endgame.json</strong>
+              <span>Overlay: Shift+Space</span>
+            </div>
+          </aside>
+
+          <div class="app-controls">
+            <div class="tab-pane active" id="tab-trade">
+              <div class="ctrl-head">
+                <h4>Instant Price Checker</h4>
+                <span>Trade API + OCR</span>
+              </div>
+              <label class="chk-row">
+                <span>Instant Hover Valuation (Ctrl+D)</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <label class="chk-row">
+                <span>Show Divine / Exalted Ratio</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <label class="chk-row">
+                <span>Filter Price-Fixers Automatically</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <div>
+                <div style="font-size:12px;color:var(--text-3);margin-bottom:7px;">Preview Item Preset</div>
+                <div class="seg-control" id="item-seg">
+                  <div class="seg-btn active" data-item="divine">Divine Orb</div>
+                  <div class="seg-btn" data-item="ring">Unique Ring</div>
+                  <div class="seg-btn" data-item="waystone">T15 Waystone</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-filter">
+              <div class="ctrl-head">
+                <h4>Smart Loot Filter Manager</h4>
+                <span>One-Click Sync</span>
+              </div>
+              <label class="chk-row">
+                <span>Auto-Update Filter on Launch</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <label class="chk-row">
+                <span>Custom Drop Sound Alerts</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <div>
+                <div style="font-size:12px;color:var(--text-3);margin-bottom:7px;">Active Strictness Tier</div>
+                <div class="seg-control" id="filter-seg">
+                  <div class="seg-btn" data-tier="League Start">Regular</div>
+                  <div class="seg-btn active" data-tier="Strict">Strict</div>
+                  <div class="seg-btn" data-tier="Uber Strict">Uber Strict</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-maps">
+              <div class="ctrl-head">
+                <h4>Waystone &amp; Map Mod Scanner</h4>
+                <span>Danger Highlight</span>
+              </div>
+              <label class="chk-row">
+                <span>Alert on Brick Modifiers</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <div>
+                <div style="font-size:12px;color:var(--text-3);margin-bottom:8px;">Flagged Modifiers (click to toggle)</div>
+                <div class="mod-tag-list">
+                  <span class="mod-tag" onclick="this.classList.toggle('off')">Elemental Weakness</span>
+                  <span class="mod-tag" onclick="this.classList.toggle('off')">No Life Regen</span>
+                  <span class="mod-tag" onclick="this.classList.toggle('off')">+Crit Multiplier</span>
+                  <span class="mod-tag" onclick="this.classList.toggle('off')">Temporal Chains</span>
+                  <span class="mod-tag off" onclick="this.classList.toggle('off')">Burning Ground</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-macros">
+              <div class="ctrl-head">
+                <h4>QoL Utility &amp; Trade Helper</h4>
+                <span>Configurable Keys</span>
+              </div>
+              <label class="chk-row">
+                <span>Hideout Quick Return (F5)</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <label class="chk-row">
+                <span>Incoming Trade Whisper Overlay</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <label class="chk-row">
+                <span>Auto-Thank &amp; Leave Party Button</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+              <label class="chk-row">
+                <span>Session Chaos/Hour Tracker HUD</span>
+                <input type="checkbox" checked>
+                <span class="chk-box"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="app-preview">
+            <div class="poe-card">
+              <div class="poe-card-head">
+                <strong id="p-name">Divine Orb</strong>
+                <small id="p-type">Stackable Currency · Live Index</small>
+              </div>
+              <div class="poe-card-body">
+                <div class="price-row"><span>Median Price</span><b class="gold" id="p-med">118 Exalted</b></div>
+                <div class="price-row"><span>24h Trend</span><b class="ok" id="p-trend">+4.2%</b></div>
+                <div class="price-row"><span>Listings</span><b id="p-list">2,410 active</b></div>
+                <div class="price-row"><span>Confidence</span><b id="p-conf">High (Verified)</b></div>
+              </div>
+            </div>
+
+            <div class="live-log">
+              <div><span class="ok">[OK]</span> PoE2 window detected (DX12)</div>
+              <div><span class="g">[FILTER]</span> Active: <span id="log-tier">Strict</span></div>
+              <div><span class="ok">[HUD]</span> Frametime: 0.4 ms · External</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric"><strong>5-in-1</strong><span>Unified Companion Suite</span></div>
+      <div class="metric"><strong>38 MB</strong><span>Lightweight Native RAM</span></div>
+      <div class="metric"><strong>0 Inject</strong><span>Pure External Overlay</span></div>
+      <div class="metric"><strong>Win 10/11</strong><span>Portable x64 Release</span></div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="section-head">
+        <span class="section-label">5-in-1 Toolkit</span>
+        <h2>Everything you need for mapping, trading &amp; endgame.</h2>
+        <p>Built as a single lightweight Windows executable — no browser bloat, no five separate scripts running at once.</p>
+      </div>
+
+      <div class="bento">
+        <div class="bento-card span-7">
+          <span class="mod-num">01 / TRADE</span>
+          <h3>Instant Market Price Checker</h3>
+          <p>Press <kbd>Ctrl</kbd>+<kbd>D</kbd> over any currency, rare, or unique item to pull live market averages, Divine/Exalted ratios, and automatic price-fixer filtering without leaving the game.</p>
+          <div class="chip-row">
+            <span class="chip">Live Market Sync</span>
+            <span class="chip">Mod Weighting</span>
+            <span class="chip">Anti-Pricefix Filter</span>
+          </div>
+        </div>
+
+        <div class="bento-card span-5">
+          <span class="mod-num">02 / FILTERS</span>
+          <h3>Smart Loot Filter Manager</h3>
+          <p>Switch between League Start, Strict, and Uber Strict tiers in one click with auto-sync and custom high-value drop sound packs.</p>
+          <div class="chip-row">
+            <span class="chip">Auto-Update</span>
+            <span class="chip">3 Strictness Tiers</span>
+          </div>
+        </div>
+
+        <div class="bento-card span-4">
+          <span class="mod-num">03 / WAYSTONES</span>
+          <h3>Map Mod Danger Scanner</h3>
+          <p>Instantly highlights build-breaking waystone modifiers (No Regen, Ele Weakness, Crit Multi) before you open a portal.</p>
+        </div>
+
+        <div class="bento-card span-4">
+          <span class="mod-num">04 / QOL</span>
+          <h3>Trade Whisper &amp; Hideout Macros</h3>
+          <p>One-key hideout return, compact incoming trade bar with Invite / Trade / Thank buttons, and clean custom keybinds.</p>
+        </div>
+
+        <div class="bento-card span-4">
+          <span class="mod-num">05 / TELEMETRY</span>
+          <h3>Live Session &amp; Loot HUD</h3>
+          <p>Transparent DirectX 12 overlay tracking currency/hour, map timer, XP rate, and live frametime with near-zero CPU load.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup">
+      <div class="section-head">
+        <span class="section-label">Quick Start</span>
+        <h2>Ready in 30 seconds.</h2>
+        <p>Portable x64 Windows build — extract and launch alongside Path of Exile 2.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel-box">
+          <h3>Installation Steps</h3>
+          <ol class="step-list">
+            <li class="step-item"><span class="step-num">01</span><div class="step-text">Download the archive using the <strong>Download v1.4 (.zip)</strong> button.</div></li>
+            <li class="step-item"><span class="step-num">02</span><div class="step-text">Extract to a separate folder using archive password <kbd>8563049177</kbd>.</div></li>
+            <li class="step-item"><span class="step-num">03</span><div class="step-text">Launch <strong>Path of Exile 2</strong> in <strong>Windowed Fullscreen</strong> mode.</div></li>
+            <li class="step-item"><span class="step-num">04</span><div class="step-text">Run <code>PoE2Companion.exe</code> and press <kbd>Shift</kbd>+<kbd>Space</kbd> to configure modules.</div></li>
+          </ol>
+        </div>
+
+        <div class="panel-box">
+          <h3>Default Hotkeys</h3>
+          <div class="key-table">
+            <div class="key-row"><span>Open Suite Menu</span><span><kbd>Shift</kbd>+<kbd>Space</kbd></span></div>
+            <div class="key-row"><span>Price Check Item</span><span><kbd>Ctrl</kbd>+<kbd>D</kbd></span></div>
+            <div class="key-row"><span>Scan Waystone Mods</span><span><kbd>Ctrl</kbd>+<kbd>E</kbd></span></div>
+            <div class="key-row"><span>Return to Hideout</span><kbd>F5</kbd></div>
+            <div class="key-row"><span>Toggle Session HUD</span><kbd>F8</kbd></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h2>Download PoE2 Companion Suite v1.4</h2>
+      <p>All 5 Path of Exile 2 modules in one lightweight Windows 10/11 portable archive. Password: <kbd>8563049177</kbd></p>
+      <div class="hero-actions" style="margin-bottom:0;">
+        <a class="btn-primary dl-link" href="https://www.mediafire.com/folder/v0q1o1ub6e0d0" target="_blank" rel="noopener">Download v1.4 (.zip)</a>
+        <button class="btn-ghost" type="button" style="cursor:pointer;" onclick="copyPass(this)">Copy Password: 8563049177</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>PoE2 Companion Suite · 5-in-1 Toolkit · 2026</span>
+      <div style="display:flex;gap:20px;">
+        <a href="https://github.com/tukusiiix/poe2-companion-suite" target="_blank" rel="noopener">GitHub</a>
+        <a href="#modules">Modules</a>
+        <a href="#setup">Quick Start</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function copyPass(btn) {
+      navigator.clipboard.writeText('8563049177').then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+      });
+    }
+
+    document.querySelectorAll('.side-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.side-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    const items = {
+      divine:   { name: 'Divine Orb', type: 'Stackable Currency · Live Index', med: '118 Exalted', trend: '+4.2%', list: '2,410 active', conf: 'High (Verified)' },
+      ring:     { name: 'Ingenuity Utility Belt', type: 'Unique · 78% Ring Bonus', med: '24.5 Divine', trend: '+1.8%', list: '184 active', conf: 'High (Exact Roll)' },
+      waystone: { name: 'Waystone (Tier 15)', type: 'Rare · +112% Waystone Drop', med: '18 Exalted', trend: '0.0%', list: '640 active', conf: 'Safe Mods' }
+    };
+
+    document.querySelectorAll('#item-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#item-seg .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const it = items[btn.dataset.item];
+        document.getElementById('p-name').textContent = it.name;
+        document.getElementById('p-type').textContent = it.type;
+        document.getElementById('p-med').textContent = it.med;
+        document.getElementById('p-trend').textContent = it.trend;
+        document.getElementById('p-list').textContent = it.list;
+        document.getElementById('p-conf').textContent = it.conf;
+      });
+    });
+
+    document.querySelectorAll('#filter-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filter-seg .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('log-tier').textContent = btn.dataset.tier;
+      });
+    });
+
+    document.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  </script>
+</body>
+</html>
